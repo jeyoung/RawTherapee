@@ -5901,6 +5901,13 @@ double ImProcFunctions::getAutoDistor(const Glib::ustring &fname, int thumb_size
             return 0.0;
         }
 
+        // Automatic distortion correction compares a raw frame with its
+        // embedded preview. Without a CFA image there is nothing to compare.
+        if (sensorType == ST_NONE) {
+            delete thumb;
+            return 0.0;
+        }
+
         Thumbnail* raw =   rtengine::Thumbnail::loadFromRaw(fname, sensorType, w_raw, h_raw, 1, 1.0, ColorTemp::DEFAULT_OBSERVER, FALSE, nullptr);
 
         if (!raw) {
