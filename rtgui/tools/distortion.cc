@@ -160,6 +160,11 @@ void Distortion::idPressed ()
     }
 }
 
+void Distortion::setAutoDistorEnabled (bool enabled)
+{
+    autoDistor->set_sensitive (enabled && !batchMode);
+}
+
 void Distortion::defishChanged()
 {
     if (listener) {

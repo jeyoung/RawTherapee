@@ -996,6 +996,14 @@ ToolPanelCoordinator::~ToolPanelCoordinator ()
 
 void ToolPanelCoordinator::imageTypeChanged(bool isRaw, bool isBayer, bool isXtrans, bool isMono, bool isGainMapSupported)
 {
+    idle_register.add(
+        [this, isRaw]() -> bool
+        {
+            distortion->setAutoDistorEnabled(isRaw);
+            return false;
+        }
+    );
+
     if (isRaw) {
         if (isBayer) {
             idle_register.add(

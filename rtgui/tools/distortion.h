@@ -60,6 +60,7 @@ public:
     void setAdjusterBehavior (bool vadd, bool focal_length_add);
     void trimValues          (rtengine::procparams::ProcParams* pp) override;
     void idPressed           ();
+    void setAutoDistorEnabled (bool enabled);
     void setLensGeomListener (LensGeomListener* l)
     {
         rlistener = l;
