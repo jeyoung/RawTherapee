@@ -18,23 +18,20 @@ The first build downloads the Debian 12 image and installs build dependencies.
 The container is always based on Debian 12 so the package keeps the bookworm
 baseline.
 
-Current verified artefact, built from commit `b4513ac0e`:
+Current verified artefact, built from commit `52583cc7d`:
 
 ```
-build/portable/rawtherapee-5.13-201-gb4513ac0e_5.13+git13222.b4513ac0e-1_amd64.deb
-sha256 c91c454d6de8e3967512070a6df205245b6644d4c4d317d521bc3d67664a7565
+build/portable/rawtherapee-5.13-205-g52583cc7d_5.13+git13226.52583cc7d-1_amd64.deb
+sha256 d687e6d1f1a5ff076c1eb1550e56507b389d6b4f3034c1809d37eee52509d69b
 ```
 
-Fresh `debian:12` and `debian:13` containers installed the `.deb`, listed 36
-formats including JPEG XL, exported the public 10.2 MP PEF with
-`OMP_NUM_THREADS=1` (maximum absolute difference 0 and no differing samples
-against the single-threaded host export), and started the GUI under Xvfb. The
-GUI checks confirmed that holding and releasing `\` leaves the frame
-pixel-identical to idle, the Snapshots panel has no `Base` row, an exposure
-edit and a crop both apply and keep their History rows, and adding a snapshot
-works. The test containers have no OpenCL ICD, so `--gpu-test` and
-`--gpu-test-monitor` are recorded as not run. No performance is claimed for
-the package test.
+Fresh `debian:12` and `debian:13` containers installed the `.deb`, listed the
+same 35 formats as the host build (including JPEG XL), exported the public
+10.2 MP PEF with `OMP_NUM_THREADS=1` (maximum absolute difference 0 and no
+differing samples against the single-threaded host export), and started the GUI
+under Xvfb. The test containers have no OpenCL ICD, so `--gpu-test` and
+`--gpu-test-monitor` are recorded as not run. No performance is claimed for the
+package test.
 
 ## Layout
 
