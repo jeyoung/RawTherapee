@@ -2551,6 +2551,7 @@ unsigned char* Thumbnail::getGrayscaleHistEQ (int trim_width)
     }
 
     int cdf = 0, cdf_min = -1;
+    const int totalPixels = thumbImg->getHeight() * trim_width;
 
     for (int i = 0; i < 256; i++) {
         cdf += hist[i];
@@ -2559,8 +2560,14 @@ unsigned char* Thumbnail::getGrayscaleHistEQ (int trim_width)
             cdf_min = cdf;
         }
 
+        // A single-valued image has no contrast to equalise. Map it to zero
+        // rather than divide by zero.
         if (cdf_min != -1) {
-            hist[i] = (cdf - cdf_min) * 255 / ((thumbImg->getHeight() * trim_width) - cdf_min);
+            if (cdf_min < totalPixels) {
+                hist[i] = (cdf - cdf_min) * 255 / (totalPixels - cdf_min);
+            } else {
+                hist[i] = 0;
+            }
         }
     }
 
